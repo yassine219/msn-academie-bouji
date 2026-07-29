@@ -1,0 +1,13 @@
+{
+  "projectId": "55593424-76a5-434a-80cc-bc6fc81bcdc2",
+  "type": "frontend",
+  "name": "Formations - Filtering and Search",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the /formations page" },
+    { "type": "assertion", "description": "The page displays a list of formations and a filter bar" },
+    { "type": "action", "description": "Type 'Marketing' in the search bar" },
+    { "type": "assertion", "description": "The list updates to only show formations containing the word 'Marketing'" },
+    { "type": "action", "description": "Click the 'Réinitialiser' (Reset) button" },
+    { "type": "assertion", "description": "The search field is cleared and the full list of formations is visible again" }
+  ]
+}

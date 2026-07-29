@@ -1,0 +1,20 @@
+{
+  "testId": "452832aa-9f1c-469c-97dc-17e2d2c9f552",
+  "status": "failed",
+  "startedAt": "2026-07-28T15:59:33.478Z",
+  "finishedAt": "2026-07-28T16:04:22.397Z",
+  "videoUrl": "https://testsprite-videos.s3.us-east-1.amazonaws.com/e45814f8-60e1-700a-b168-74d96a503424/1785254658290435//tmp/e111c464-7125-4d42-9adf-4bfdb6bb1661/result.webm",
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_08fa06aebbde5e75",
+  "runIdIfAvailable": "559e6f9a-7bfa-438b-868e-48e585c19f68",
+  "codeVersion": "v1",
+  "targetUrl": "https://electronics-adapters-seems-guns.trycloudflare.com",
+  "targetUrlSource": "run",
+  "failedStepIndex": 10,
+  "failureKind": "network",
+  "verdict": "failed",
+  "executionStatus": "completed",
+  "summary": "Failed (network): TEST FAILURE\n\nThe contact form submission did not succeed — a fetch error occurred and no success confirmation was shown.\n\nObservations:\n- After submitting the empty form, no visible validation error messages appeared for required fields (search for common French validation phrases returned 0 matches).\n- The 'Sujet' select shows invalid=true in the DOM after empty submit, but no visible error text was rendered.\n- After filling the form and submitting, the page displayed 'Erreu…",
+  "apiOutput": null,
+  "trace": null
+}

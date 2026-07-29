@@ -1,0 +1,20 @@
+{
+  "testId": "2c3b4c1a-5096-4286-992d-1d92ee8218de",
+  "status": "blocked",
+  "startedAt": "2026-07-28T16:10:10.599Z",
+  "finishedAt": "2026-07-28T16:12:46.721Z",
+  "videoUrl": "https://testsprite-videos.s3.us-east-1.amazonaws.com/e45814f8-60e1-700a-b168-74d96a503424/178525516423067//tmp/3303306e-839f-4837-90f2-966d1b56ee9c/result.webm",
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_51ee75fd3a90b759",
+  "runIdIfAvailable": "1955584c-2d71-4b57-9a94-37918d22a275",
+  "codeVersion": "v1",
+  "targetUrl": "https://electronics-adapters-seems-guns.trycloudflare.com",
+  "targetUrlSource": "run",
+  "failedStepIndex": 6,
+  "failureKind": null,
+  "verdict": "blocked",
+  "executionStatus": "completed",
+  "summary": "Blocked before a verdict could be produced: TEST FAILURE\n\nThe admin login attempt failed — correct admin access to the dashboard was not achieved.\n\nObservations:\n- The login page remained visible and showed the error message 'Une erreur est survenue'.\n- The page did not redirect to /admin/dashboard and the admin sidebar was not displayed.",
+  "apiOutput": null,
+  "trace": null
+}

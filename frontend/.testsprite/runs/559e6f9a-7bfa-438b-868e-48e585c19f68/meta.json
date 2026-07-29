@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "cli-v1",
+  "snapshotId": "snap_08fa06aebbde5e75",
+  "testId": "452832aa-9f1c-469c-97dc-17e2d2c9f552",
+  "projectId": "55593424-76a5-434a-80cc-bc6fc81bcdc2",
+  "codeVersion": "v1",
+  "runIdIfAvailable": "559e6f9a-7bfa-438b-868e-48e585c19f68",
+  "targetUrl": "https://electronics-adapters-seems-guns.trycloudflare.com",
+  "failedStepIndex": 10,
+  "failureKind": "network",
+  "capturedAt": "2026-07-28T16:04:22.397Z",
+  "fetchedAt": "2026-07-29T00:24:04.721Z"
+}

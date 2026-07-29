@@ -1,0 +1,260 @@
+// ==============================================
+// MSN Académie Bouji - Prisma Schema
+// Phase C2 - Production Schema (Aligned with C1)
+// ==============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// ==============================================
+// ENUMS
+// ==============================================
+
+enum RoleName {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum FormationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CategoryStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum SocialPlatform {
+  FACEBOOK
+  INSTAGRAM
+  LINKEDIN
+  YOUTUBE
+  TIKTOK
+  TWITTER
+  WHATSAPP
+}
+
+// ==============================================
+// MODELS
+// ==============================================
+
+// ---------------------------------------------
+// Role
+// Purpose: Define permission levels for administrative users
+// Visibility: Admin-only
+// ---------------------------------------------
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        RoleName @unique
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  adminUsers AdminUser[]
+
+  @@map("roles")
+}
+
+// ---------------------------------------------
+// AdminUser
+// Purpose: Represent individuals who manage the platform
+// Visibility: Admin-only
+// Deletion: Soft delete via isActive flag
+// ---------------------------------------------
+model AdminUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique @db.VarChar(255)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  firstName    String    @map("first_name") @db.VarChar(100)
+  lastName     String    @map("last_name") @db.VarChar(100)
+  roleId       String    @map("role_id") @db.Uuid
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([isActive])
+  @@map("admin_users")
+}
+
+// ---------------------------------------------
+// Category
+// Purpose: Organize formations into logical groupings
+// Visibility: Public-facing (when ACTIVE)
+// Status: ACTIVE | INACTIVE
+// ---------------------------------------------
+model Category {
+  id          String         @id @default(uuid()) @db.Uuid
+  name        String         @db.VarChar(150)
+  slug        String         @unique @db.VarChar(150)
+  description String?        @db.Text
+  imageUrl    String?        @map("image_url") @db.VarChar(500)
+  status      CategoryStatus @default(ACTIVE)
+  order       Int            @default(0)
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  formationCategories FormationCategory[]
+
+  @@index([status])
+  @@index([order])
+  @@map("categories")
+}
+
+// ---------------------------------------------
+// Formation
+// Purpose: Represent a training program/course
+// Visibility: Public-facing (when PUBLISHED)
+// Status: DRAFT | PUBLISHED | ARCHIVED
+// Deletion: Soft delete via ARCHIVED status
+// ---------------------------------------------
+model Formation {
+  id               String          @id @default(uuid()) @db.Uuid
+  title            String          @db.VarChar(255)
+  slug             String          @unique @db.VarChar(255)
+  shortDescription String?         @map("short_description") @db.VarChar(500)
+  description      String          @db.Text
+  imageUrl         String?         @map("image_url") @db.VarChar(500)
+  duration         String?         @db.VarChar(100)
+  prerequisites    String?         @db.Text
+  objectives       String?         @db.Text
+  targetAudience   String?         @map("target_audience") @db.Text
+  price            Decimal         @db.Decimal(10, 2)
+  currency         String          @default("TND") @db.VarChar(10)
+  status           FormationStatus @default(DRAFT)
+  publishedAt      DateTime?       @map("published_at")
+  order            Int             @default(0)
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  formationCategories FormationCategory[]
+
+  @@index([status])
+  @@index([publishedAt])
+  @@map("formations")
+}
+
+// ---------------------------------------------
+// FormationCategory (Junction Table)
+// Purpose: Associate formations with multiple categories
+// Relationship: Many-to-Many
+// Deletion: Hard delete (no historical value)
+// ---------------------------------------------
+model FormationCategory {
+  id          String   @id @default(uuid()) @db.Uuid
+  formationId String   @map("formation_id") @db.Uuid
+  categoryId  String   @map("category_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  formation Formation @relation(fields: [formationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  category  Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([formationId, categoryId])
+  @@index([formationId])
+  @@index([categoryId])
+  @@map("formation_categories")
+}
+
+// ---------------------------------------------
+// CenterInfo (Singleton)
+// Purpose: Store organizational metadata
+// Visibility: Public-facing
+// Constraint: Single record enforced at application level
+// ---------------------------------------------
+model CenterInfo {
+  id             String   @id @default(uuid()) @db.Uuid
+  name           String   @db.VarChar(255)
+  slogan         String?  @db.VarChar(500)
+  aboutText      String   @map("about_text") @db.Text
+  missionText    String?  @map("mission_text") @db.Text
+  visionText     String?  @map("vision_text") @db.Text
+  address        String   @db.VarChar(500)
+  city           String   @db.VarChar(100)
+  region         String   @db.VarChar(100)
+  country        String   @default("Tunisie") @db.VarChar(100)
+  postalCode     String?  @map("postal_code") @db.VarChar(20)
+  phone          String   @db.VarChar(50)
+  secondaryPhone String?  @map("secondary_phone") @db.VarChar(50)
+  email          String   @db.VarChar(255)
+  mapLatitude    Decimal? @map("map_latitude") @db.Decimal(10, 8)
+  mapLongitude   Decimal? @map("map_longitude") @db.Decimal(11, 8)
+  logoUrl        String?  @map("logo_url") @db.VarChar(500)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("center_info")
+}
+
+// ---------------------------------------------
+// SocialLink (Standalone)
+// Purpose: Store external social media platform URLs
+// Visibility: Public-facing (when isActive = true)
+// No FK to CenterInfo per C1 design
+// ---------------------------------------------
+model SocialLink {
+  id        String         @id @default(uuid()) @db.Uuid
+  platform  SocialPlatform
+  url       String         @db.VarChar(500)
+  isActive  Boolean        @default(true) @map("is_active")
+  order     Int            @default(0)
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([order])
+  @@map("social_links")
+}
+
+// ---------------------------------------------
+// GalleryImage (Standalone)
+// Purpose: Store image references for visual gallery
+// Visibility: Public-facing (when isActive = true)
+// Ordering: Explicit order field
+// ---------------------------------------------
+model GalleryImage {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String?  @db.VarChar(255)
+  altText      String   @map("alt_text") @db.VarChar(255)
+  imageUrl     String   @map("image_url") @db.VarChar(500)
+  thumbnailUrl String?  @map("thumbnail_url") @db.VarChar(500)
+  isActive     Boolean  @default(true) @map("is_active")
+  order        Int      @default(0)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([order])
+  @@map("gallery_images")
+}
+
+// ---------------------------------------------
+// Contact (Standalone)
+// Purpose: Store inquiry submissions from website visitors
+// Visibility: Admin-only (submitted by public)
+// Deletion: Soft delete consideration (application level)
+// ---------------------------------------------
+model Contact {
+  id        String   @id @default(uuid()) @db.Uuid
+  fullName  String   @map("full_name") @db.VarChar(200)
+  email     String   @db.VarChar(255)
+  phone     String?  @db.VarChar(50)
+  subject   String?  @db.VarChar(255)
+  message   String   @db.Text
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("contacts")
+}

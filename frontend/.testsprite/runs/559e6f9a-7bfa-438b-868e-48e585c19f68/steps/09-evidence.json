@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 9,
+    "summary": "Step 9 'Click the 'Envoyer le message' button to submit the filled contact form and verify a success confirmation appears' passed.",
+    "path": "steps/09-snapshot.html"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 6,
+    "summary": "Step 6 'Click the 'Se connecter' button to submit the admin login form' passed.",
+    "path": "steps/06-snapshot.html"
+  }
+]

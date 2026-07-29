@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 10,
+    "summary": "Step 10 'Expected the contact form 'Nom complet' input to be visible on the page.' failed. Error: TEST FAILURE\n\nThe contact form submission did not succeed — a fetch error occurred and no success confirmation was shown.\n\nObservations:\n- After submitting the empty form, no visible validation error messages appeared for required fields (search for common French validation phrases returned 0 matches).\n- The 'Sujet' select shows invalid=true in the DOM after empty submit, but no visible error text was rendered.\n- After filling the form and submitting, the page displayed 'Erreur lors de l'envoi' / 'Failed to fetch' instead of a success confirmation.\n\nDetails:\n- Submitted values seen in the form before final submit: Name = 'Test User', Email = 'test@example.com', Phone = '+216 123 456 789', Subject = 'Demande d\\'information', Message = 'Ceci est un message de test envoyé par l\\'automatisation pour vérifier le formulaire de contact.'\n\nResult: The UI did not present the expected visible validation messages on empty submit, and the filled form submission failed with a fetch error instead of showing a success confirmation. The test is marked as failed.",
+    "path": "steps/10-snapshot.html"
+  }
+]

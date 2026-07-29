@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="testsprite:22345c1a-e235-4565-9df2-69f4d520c952" tests="3" failures="2" errors="0" skipped="0" time="0">
+    <testcase classname="22345c1a-e235-4565-9df2-69f4d520c952" name="f740f909-5f27-4754-83bd-c6512f3726d3" time="0">
+    </testcase>
+    <testcase classname="22345c1a-e235-4565-9df2-69f4d520c952" name="18a9919f-bff2-4704-9c06-8118d7bbbd28" time="0">
+      <failure message="failed" type="failed">status: failed
+runId: 41d1a8b2-acf2-43c8-b6b1-07cd6c479b08</failure>
+    </testcase>
+    <testcase classname="22345c1a-e235-4565-9df2-69f4d520c952" name="48ff57ef-67ed-4ca4-8142-8969697f8ecd" time="0">
+      <failure message="failed" type="failed">status: failed
+runId: 6d5e6b46-50f7-474c-a204-99c7de6d4066</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

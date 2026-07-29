@@ -1,0 +1,20 @@
+{
+  "testId": "452832aa-9f1c-469c-97dc-17e2d2c9f552",
+  "status": "failed",
+  "startedAt": "2026-07-29T00:47:28.678Z",
+  "finishedAt": "2026-07-29T00:54:25.113Z",
+  "videoUrl": "https://testsprite-videos.s3.us-east-1.amazonaws.com/e45814f8-60e1-700a-b168-74d96a503424/1785286462782199//tmp/cd34af44-2ce2-4559-ba31-dbdd51bd11fe/result.webm",
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_e04afc2e8a54323d",
+  "runIdIfAvailable": "e5adf89f-597a-418d-bd47-bdffec2c289f",
+  "codeVersion": "v1",
+  "targetUrl": "https://electronics-adapters-seems-guns.trycloudflare.com",
+  "targetUrlSource": "run",
+  "failedStepIndex": 13,
+  "failureKind": "assertion",
+  "verdict": "failed",
+  "executionStatus": "completed",
+  "summary": "Failed (assertion): Summary of actions and findings (observed in this session):\n\n- Navigation and form visibility:\n  - The /contact page was opened and the contact form controls are present (full name input, email input, phone input, subject select, message textarea, and the 'Envoyer le message' submit button).\n\n- Empty-form submission (validation check):\n  - The submit button was clicked multiple times while the form was empty. No visible validation error messages appeared in the UI during the…",
+  "apiOutput": null,
+  "trace": null
+}

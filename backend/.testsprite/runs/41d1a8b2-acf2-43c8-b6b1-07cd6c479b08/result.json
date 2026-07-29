@@ -1,0 +1,20 @@
+{
+  "testId": "18a9919f-bff2-4704-9c06-8118d7bbbd28",
+  "status": "failed",
+  "startedAt": "2026-07-29T00:23:33.315212+00:00",
+  "finishedAt": "2026-07-29T00:23:33.406Z",
+  "videoUrl": null,
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_210a2bc265cadc02",
+  "runIdIfAvailable": "41d1a8b2-acf2-43c8-b6b1-07cd6c479b08",
+  "codeVersion": "v2",
+  "targetUrl": null,
+  "targetUrlSource": "project-default",
+  "failedStepIndex": 1,
+  "failureKind": "network",
+  "verdict": "failed",
+  "executionStatus": "completed",
+  "summary": "Failed (network): HTTPSConnectionPool(host='unnecessary-jelsoft-johnny-pioneer.trycloudflare.com', port=443): Max retries exceeded with url: /api/categories/public (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f411487c1a0>: Failed to resolve 'unnecessary-jelsoft-johnny-pioneer.trycloudflare.com' ([Errno -2] Name or service not known)\"))",
+  "apiOutput": null,
+  "trace": null
+}

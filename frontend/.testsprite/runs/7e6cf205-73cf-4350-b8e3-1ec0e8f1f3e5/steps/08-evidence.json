@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 8,
+    "summary": "Step 8 'Expected the admin password input to be visible.' failed. Error: TEST FAILURE\n\nThe login attempt did not succeed — the admin credentials were not accepted and the login form returned an error.\n\nObservations:\n- The login form displays an error banner reading \"Une erreur est survenue\".\n- The page remained on the admin login screen and did not navigate to /admin/dashboard.\n- No admin overview or dashboard content was visible on the page.",
+    "path": "steps/08-snapshot.html"
+  }
+]

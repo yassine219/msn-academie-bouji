@@ -1,0 +1,11 @@
+{
+  "projectId": "55593424-76a5-434a-80cc-bc6fc81bcdc2",
+  "type": "frontend",
+  "name": "Admin - Login",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the /admin/login page" },
+    { "type": "assertion", "description": "The admin login form is displayed" },
+    { "type": "action", "description": "Fill in the email 'admin@msn-academie.tn' and password 'Admin@123456', then click submit" },
+    { "type": "assertion", "description": "The browser redirects to /admin/dashboard and displays the admin overview" }
+  ]
+}

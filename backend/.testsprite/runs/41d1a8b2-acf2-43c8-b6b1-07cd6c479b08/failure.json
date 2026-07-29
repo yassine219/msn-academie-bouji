@@ -1,0 +1,9 @@
+{
+  "rootCauseHypothesis": "HTTPSConnectionPool(host='unnecessary-jelsoft-johnny-pioneer.trycloudflare.com', port=443): Max retries exceeded with url: /api/categories/public (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f411487c1a0>: Failed to resolve 'unnecessary-jelsoft-johnny-pioneer.trycloudflare.com' ([Errno -2] Name or service not known)\"))",
+  "recommendedFixTarget": {
+    "kind": "data",
+    "reference": null,
+    "rationale": null
+  },
+  "evidence": []
+}

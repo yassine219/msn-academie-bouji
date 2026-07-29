@@ -1,0 +1,106 @@
+{
+  // Prisma VS Code Extension - Silence false positive warnings for Prisma 5.x
+  // The warning about datasource.url is only relevant for Prisma 7+
+  // Current project uses Prisma 5.22.0 - this is a FALSE POSITIVE
+  "prisma.enablePrompts": false,
+  "prisma.scriptRunner": "npx",
+  "prisma.enableCodeLens": false,
+  
+  // Disable Prisma extension schema validation that flags v7 syntax
+  "prisma.fileWatcher": false,
+  
+  // cSpell Dictionary - Project-specific words (French + Arabic + Project terms)
+  "cSpell.words": [
+    "Académie", "Bouji", "Tunisie", "academie", "bouji", "tunisie",
+    "nestjs", "prisma", "bcrypt", "msn", "datasource", "XVCJ", "Nlcjpw",
+    "Propos", "Découvrez", "professionnelle", "votre", "erreur", "survenue",
+    "informations", "Coordonnées", "Adresse", "Téléphone", "catégorie",
+    "catégories", "Catégorie", "Catégories", "trouvée", "Erreur", "chargement",
+    "Toutes", "toutes", "disponibles", "disponible", "dans", "cette", "Aucune",
+    "Aucun", "Revenez", "bientôt", "Voir", "Retour", "Développement", "developpement",
+    "Maîtrisez", "développement", "complète", "تكوين", "شامل", "تطوير", "الويب",
+    "التصميم", "الإنتاج", "intensif", "vous", "permet", "d'acquérir", "compétences",
+    "nécessaires", "devenir", "développeur", "professionnel", "apprendrez", "créer",
+    "modernes", "utilisant", "demandées", "marché", "Contenu", "Fondamentaux",
+    "avancé", "données", "Déploiement", "Méthodologie", "Approche", "projet",
+    "avec", "réalisation", "réelles", "Chaque", "termine", "évalué", "formateurs",
+    "التعلم", "المشاريع", "الحقيقية", "تقييم", "مستمر", "المدربين", "المختصين",
+    "mois", "heures", "Connaissances", "informatique", "Maîtrise", "l'outil",
+    "disponibilité", "travaux", "serez", "Concevoir", "développer", "professionnels",
+    "Créer", "interactives", "Développer", "Déployer", "Travailler", "équipe",
+    "outils", "Jeunes", "diplômés", "souhaitant", "reconvertir", "Professionnels",
+    "voulant", "actualiser", "leurs", "personne", "motivée", "Toute", "propre",
+    "plateforme", "leur", "cible", "Prérequis", "Objectifs", "Tarification", "Statut",
+    "Ordre", "affichage", "Brouillon", "Publié", "Archivé", "Enregistrement", "Mettre",
+    "Gratuit", "Publier", "publiée", "archivée", "brouillon", "changement", "statut",
+    "Désactiver", "Activer", "Actif", "Inactif", "supprimée", "succès", "Êtes", "vouloir",
+    "supprimer", "Supprimer", "Gérez", "Galerie", "galerie", "ajoutée", "Ajouter",
+    "alternatif", "Texte", "reçu", "Reçu", "Marquer", "Répondre", "Sélectionnez",
+    "Précédent", "Suivant", "Contactez", "sommes", "répondre", "concernant", "Vous",
+    "avez", "hésitez", "contacter", "accompagner", "Envoyez", "Informations",
+    "Perfectionnez", "linguistiques", "réussir", "Français", "anglais", "allemand",
+    "sont", "conçues", "adaptés", "tous", "niveaux", "confirmé", "approche", "orientée",
+    "Bureautique", "Productivité", "bureautique", "productivite", "bureautiques",
+    "essentiels", "optimiser", "productivité", "إتقان", "أدوات", "المكتبيات",
+    "الأساسية", "لتحسين", "إنتاجيتك", "gestion", "documentaire", "acquérez", "exceller",
+    "Gestion", "Développez", "d'entreprise", "d'équipe", "مهاراتك", "إدارة", "الأعمال",
+    "وقيادة", "الفرق", "Comptabilité", "ressources", "couvrent", "systèmes", "soyez",
+    "approfondir", "expérimentés", "accompagnent", "maîtrise", "langages", "demandés",
+    "tunisien", "Informatique", "INFORMATIQUE", "DÉVELOPPEMENT", "مهني", "مجال",
+    "الإعلامية", "وتطوير", "البرمجيات", "تعلم", "اللغات", "الأجنبية", "للنجاح", "عالم",
+    "Bienvenue", "Voici", "espace", "récents", "Chargement", "Déconnexion",
+    "Connectez", "Identifiants", "incorrects", "Connexion", "cours", "complet",
+    "Votre", "Sujet", "sujet", "Demande", "devis", "partenariat", "Partenariat",
+    "envoyé", "avons", "bien", "répondrons", "brefs", "délais", "Envoyer",
+    "Accueil", "offrons", "qualité", "Tous", "réservés", "Fermer", "précédente",
+    "suivante", "bidi", "valeurs"
+  ],
+  
+  // Ignore paths for spell checking
+  "cSpell.ignorePaths": [
+    "**/prisma/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/test/**",
+    "**/*.spec.ts"
+  ],
+  
+  // Disable cSpell for specific languages
+  "cSpell.enabledFileTypes": {
+    "prisma": false,
+    "sql": false
+  },
+  
+  // TypeScript settings for better Jest support
+  "typescript.tsdk": "backend/node_modules/typescript/lib",
+  
+  // Disable Tailwind CSS class suggestions (these are style hints, not errors)
+  "tailwindCSS.lint.cssConflict": "ignore",
+  "tailwindCSS.lint.invalidApply": "ignore",
+  "tailwindCSS.lint.invalidConfigPath": "ignore",
+  "tailwindCSS.lint.invalidScreen": "ignore",
+  "tailwindCSS.lint.invalidTailwindDirective": "ignore",
+  "tailwindCSS.lint.invalidVariant": "ignore",
+  "tailwindCSS.lint.recommendedVariantOrder": "ignore",
+  
+  // Disable "can be written as" canonical class suggestions
+  "tailwindCSS.classSuggestionsMode": "current",
+  "tailwindCSS.suggestions": false,
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  
+  // Silence Tailwind "suggestCanonicalClasses" hint
+  "tailwindCSS.showPixelEquivalents": false,
+  
+  // Disable Prisma extension entirely for this workspace (false positive on Prisma 5.x)
+  "[prisma]": {
+    "editor.defaultFormatter": null
+  },
+  
+  // ESLint settings
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ]
+}

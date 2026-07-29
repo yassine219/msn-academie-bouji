@@ -1,0 +1,207 @@
+version: "2"
+type: backend
+tech_stack:
+  - TypeScript
+  - NestJS
+  - Prisma
+  - PostgreSQL
+  - Next.js
+  - React
+features:
+  - name: Authentication API
+    description: Admin login and session management
+    files:
+      - backend/src/modules/auth/auth.controller.ts
+      - backend/src/modules/auth/auth.service.ts
+    endpoints:
+      - method: POST
+        path: /api/auth/login
+        description: Admin login with email and password
+        auth_required: false
+        response_schema:
+          "200": { access_token, user }
+          "401": Unauthorized
+      - method: GET
+        path: /api/auth/me
+        description: Get current authenticated user
+        auth_required: true
+        response_schema:
+          "200": AdminUser
+      - method: POST
+        path: /api/auth/logout
+        description: Logout current session
+        auth_required: true
+        response_schema:
+          "200": success
+    depends_on: []
+  - name: Formations API
+    description: Training programs/courses CRUD and public listing
+    files:
+      - backend/src/modules/formation/formation.controller.ts
+      - backend/src/admin/controllers/admin-formations.controller.ts
+    endpoints:
+      - method: GET
+        path: /api/formations/public
+        description: List published formations (public)
+        auth_required: false
+        response_schema:
+          "200": Formation[]
+      - method: GET
+        path: /api/formations/public/:slug
+        description: Get formation by slug (public)
+        auth_required: false
+        response_schema:
+          "200": Formation
+          "404": Not found
+      - method: GET
+        path: /api/admin/formations
+        description: List all formations (admin)
+        auth_required: true
+        response_schema:
+          "200": Formation[]
+      - method: POST
+        path: /api/admin/formations
+        description: Create formation
+        auth_required: true
+        response_schema:
+          "201": Formation
+          "400": Validation error
+      - method: PUT
+        path: /api/admin/formations/:id
+        description: Update formation
+        auth_required: true
+        response_schema:
+          "200": Formation
+          "404": Not found
+      - method: DELETE
+        path: /api/admin/formations/:id
+        description: Delete formation
+        auth_required: true
+        response_schema:
+          "200": success
+    depends_on:
+      - Authentication
+  - name: Categories API
+    description: Category CRUD and public listing
+    files:
+      - backend/src/modules/category/category.controller.ts
+      - backend/src/admin/controllers/admin-categories.controller.ts
+    endpoints:
+      - method: GET
+        path: /api/categories/public
+        description: List active categories (public)
+        auth_required: false
+        response_schema:
+          "200": Category[]
+      - method: GET
+        path: /api/categories/public/:slug
+        description: Get category by slug (public)
+        auth_required: false
+        response_schema:
+          "200": Category
+          "404": Not found
+      - method: GET
+        path: /api/admin/categories
+        description: List all categories (admin)
+        auth_required: true
+        response_schema:
+          "200": Category[]
+      - method: POST
+        path: /api/admin/categories
+        description: Create category
+        auth_required: true
+        response_schema:
+          "201": Category
+      - method: PUT
+        path: /api/admin/categories/:id
+        description: Update category
+        auth_required: true
+        response_schema:
+          "200": Category
+    depends_on:
+      - Authentication
+  - name: Gallery API
+    description: Gallery images CRUD and public listing
+    files:
+      - backend/src/modules/gallery-image/gallery-image.controller.ts
+      - backend/src/admin/controllers/admin-gallery.controller.ts
+    endpoints:
+      - method: GET
+        path: /api/gallery-images/public
+        description: List active gallery images (public)
+        auth_required: false
+        response_schema:
+          "200": GalleryImage[]
+      - method: GET
+        path: /api/admin/gallery
+        description: List all gallery images (admin)
+        auth_required: true
+        response_schema:
+          "200": GalleryImage[]
+      - method: POST
+        path: /api/admin/gallery
+        description: Create gallery image
+        auth_required: true
+        response_schema:
+          "201": GalleryImage
+    depends_on:
+      - Authentication
+  - name: Contacts API
+    description: Contact form submissions and admin management
+    files:
+      - backend/src/modules/contact/contact.controller.ts
+      - backend/src/admin/controllers/admin-contacts.controller.ts
+    endpoints:
+      - method: POST
+        path: /api/contacts
+        description: Submit contact form (public)
+        auth_required: false
+        request_schema:
+          body:
+            fullName: string
+            email: string
+            message: string
+            phone: string (optional)
+            subject: string (optional)
+        response_schema:
+          "201": Contact
+          "400": Validation error
+      - method: GET
+        path: /api/admin/contacts
+        description: List all contacts (admin)
+        auth_required: true
+        response_schema:
+          "200": Contact[]
+    depends_on:
+      - Authentication
+  - name: Center Info API
+    description: Training center metadata (singleton)
+    files:
+      - backend/src/modules/center-info/center-info.controller.ts
+    endpoints:
+      - method: GET
+        path: /api/center-info/public
+        description: Get center info (public)
+        auth_required: false
+        response_schema:
+          "200": CenterInfo
+      - method: GET
+        path: /api/center-info
+        description: Get center info (admin)
+        auth_required: true
+        response_schema:
+          "200": CenterInfo
+    depends_on:
+      - Authentication
+  - name: Social Links API
+    description: Social media links management
+    files:
+      - backend/src/modules/social-link/social-link.controller.ts
+    endpoints:
+      - method: GET
+        path: /api/social-links/public
+        description: List active social links (public)
+        auth_required: false
+        response_schema:
+          "200": SocialLink[]
+known_limitations: []

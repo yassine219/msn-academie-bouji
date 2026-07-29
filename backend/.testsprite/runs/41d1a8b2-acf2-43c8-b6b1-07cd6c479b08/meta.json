@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "cli-v1",
+  "snapshotId": "snap_210a2bc265cadc02",
+  "testId": "18a9919f-bff2-4704-9c06-8118d7bbbd28",
+  "projectId": "22345c1a-e235-4565-9df2-69f4d520c952",
+  "codeVersion": "v2",
+  "runIdIfAvailable": "41d1a8b2-acf2-43c8-b6b1-07cd6c479b08",
+  "targetUrl": null,
+  "failedStepIndex": 1,
+  "failureKind": "network",
+  "capturedAt": "2026-07-29T00:23:33.406Z",
+  "fetchedAt": "2026-07-29T00:26:53.686Z"
+}

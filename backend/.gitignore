@@ -1,0 +1,29 @@
+node_modules
+dist
+
+# Keep environment variables out of version control
+.env
+.env.*
+!.env.example
+
+# Prisma generated files
+/generated/prisma
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Uploaded files (keep directory structure only)
+uploads/**/*
+!uploads/**/.gitkeep

@@ -1,0 +1,13 @@
+{
+  "projectId": "55593424-76a5-434a-80cc-bc6fc81bcdc2",
+  "type": "frontend",
+  "name": "Contact - Form Validation and Submission",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to the /contact page" },
+    { "type": "assertion", "description": "The contact form is visible on the page" },
+    { "type": "action", "description": "Click the submit button without filling out the form" },
+    { "type": "assertion", "description": "Validation error messages appear for the required fields like name and email" },
+    { "type": "action", "description": "Fill out the contact form with a test name, email, subject, and message, then submit it" },
+    { "type": "assertion", "description": "A success message appears confirming the message was sent" }
+  ]
+}

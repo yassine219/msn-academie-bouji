@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────────
+   MSN Académie Bouji — Design Token System
+   Source of truth for ALL color, shadow, spacing, and motion.
+   Zero raw hex values anywhere else in the codebase.
+   ──────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Surfaces ── */
+  --background:       #ffffff;
+  --surface-elevated: #fafaf9;
+  --foreground:       #17171c;
+
+  /* ── Brand palette ── */
+  --primary:     #17171c;   /* Near-black charcoal */
+  --deep-green:  #003c33;   /* Brand dark green */
+  --green-hover: #0d5e4a;   /* Deep green hover state */
+  --soft-stone:  #eeece7;   /* Warm off-white surface */
+
+  /* ── Text hierarchy (all WCAG AA+) ── */
+  --text-display: #0f0f13;   /* Headlines — richest black */
+  --ink:          #212121;   /* Strong body copy */
+  --body-muted:   #4b5563;   /* Body text — 7.1:1 on white (WCAG AAA) */
+  --muted:        #6b7280;   /* Meta/captions — 4.6:1 on white (WCAG AA) */
+
+  /* ── Borders ── */
+  --card-border: #e5e7eb;   /* Default card/panel border */
+  --hairline:    #d1d5db;   /* Dividers, hover borders */
+
+  /* ── Accent — single brand accent, use sparingly ── */
+  --coral:      #ff7759;
+  --coral-soft: #ffad9b;
+
+  /* ── Semantic ── */
+  --focus-ring:    #003c33;   /* Brand green — consistent with palette */
+  --error:         #b30000;
+  --success:       #16a34a;
+  --success-light: #f0fdf4;
+
+  /* ── Shadow system — layered for premium depth ── */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+
+  /* ── Border radius scale ── */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* ── Motion ── */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Tailwind v4 theme tokens — generates utility classes ── */
+@theme inline {
+  /* Surfaces */
+  --color-background:       var(--background);
+  --color-foreground:       var(--foreground);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-canvas:           #ffffff;
+  --color-soft-stone:       var(--soft-stone);
+  --color-pale-green:       #edfce9;
+
+  /* Brand */
+  --color-primary:      #17171c;
+  --color-deep-green:   #003c33;
+  --color-green-hover:  #0d5e4a;
+  --color-ink:          #212121;
+  --color-text-display: #0f0f13;
+
+  /* Text */
+  --color-body-muted: #4b5563;
+  --color-muted:      #6b7280;
+
+  /* Borders */
+  --color-card-border: #e5e7eb;
+  --color-hairline:    #d1d5db;
+
+  /* Accent */
+  --color-coral:      #ff7759;
+  --color-coral-soft: #ffad9b;
+
+  /* Semantic */
+  --color-focus-ring:    #003c33;
+  --color-error:         #b30000;
+  --color-success:       #16a34a;
+  --color-success-light: #f0fdf4;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+
+  /* Fonts */
+  --font-sans:    var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+/* ── Base layer ── */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* Keyboard focus — brand green ring, always visible */
+  *:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Pointer on all interactive non-button elements */
+  a, [role="button"], label[for], select { cursor: pointer; }
+
+  /* Reset link appearance */
+  a { color: inherit; text-decoration: none; }
+
+  /* Brand text selection */
+  ::selection { background-color: var(--deep-green); color: white; }
+
+  /* Display font — Outfit via Next.js font variable */
+  .font-display {
+    font-family: var(--font-display), 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+
+  /* ── Heading rhythm — premium type scale ── */
+  h1 { text-wrap: balance; letter-spacing: -0.03em; line-height: 1.05; }
+  h2 { text-wrap: balance; letter-spacing: -0.02em; line-height: 1.15; }
+  h3 { text-wrap: balance; letter-spacing: -0.01em; line-height: 1.30; }
+
+  /* RTL support */
+  .content-area { unicode-bidi: plaintext; }
+  [lang="ar"]   { direction: rtl; }
+}
+
+/* ── prefers-reduced-motion — blanket override, covers Framer Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto   !important;
+  }
+}
+
+/* ── Reusable component utilities ── */
+@layer components {
+
+  /* Card lift — replaces inline onMouseEnter/onMouseLeave style hacks */
+  .card-lift {
+    box-shadow:   var(--shadow-sm);
+    border:       1px solid var(--card-border);
+    transition:
+      box-shadow   var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      transform    var(--duration-base) var(--ease-out);
+  }
+  .card-lift:hover {
+    box-shadow:   var(--shadow-lg);
+    border-color: var(--hairline);
+    transform:    translateY(-3px);
+  }
+
+  /* Concept C hero overlay — green-to-charcoal gradient on full-bleed photo */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(0,60,51,0.68) 0%,
+      rgba(0,60,51,0.78) 45%,
+      rgba(23,23,28,0.88) 100%
+    );
+  }
+
+  /* Image zoom — applied on card image containers */
+  .img-zoom-wrap { overflow: hidden; }
+  .img-zoom-wrap img {
+    transition: transform var(--duration-slow) var(--ease-out);
+    will-change: transform;
+  }
+  .group:hover .img-zoom-wrap img { transform: scale(1.05); }
+
+  /* Primary CTA — dark charcoal pill */
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.875rem 1.75rem; min-height: 44px;
+    font-size: 0.9375rem; font-weight: 500;
+    color: #ffffff; background-color: var(--primary);
+    border-radius: var(--radius-full); cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      transform        var(--duration-fast) var(--ease-out),
+      box-shadow       var(--duration-fast) var(--ease-out);
+  }
+  .btn-primary:hover  { background-color: var(--deep-green); transform: scale(1.02); box-shadow: var(--shadow-md); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+  /* Ghost button — white bordered, for dark section backgrounds */
+  .btn-ghost-white {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.875rem 1.75rem; min-height: 44px;
+    font-size: 0.9375rem; font-weight: 500;
+    color: #ffffff; background-color: transparent;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: var(--radius-full); cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color     var(--duration-base) var(--ease-out);
+  }
+  .btn-ghost-white:hover { background-color: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.60); }
+  .btn-ghost-white:focus-visible { outline: 3px solid rgba(255,255,255,0.80); outline-offset: 2px; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: var(--soft-stone); }
+::-webkit-scrollbar-thumb  { background: var(--hairline); border-radius: 4px; border: 2px solid var(--soft-stone); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }

@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 25,
+    "summary": "Step 25 'Expected the contact form name field (Nom complet) to be visible on the page.' failed. Error: TEST FAILURE\n\nThe contact form submission failed — no success confirmation appeared after submitting.\n\nObservations:\n- An error box was shown with the title 'Erreur lors de l'envoi' and message 'Failed to fetch'.\n- The contact form was filled (Nom complet, Email, Téléphone, Sujet, Message) and the 'Envoyer le message' button was clicked, but the page shows the fetch error and the form remains visible.\n- No success confirmation text such as 'Votre message a été envoyé' or 'Merci' was found on the page after submission.",
+    "path": "steps/25-snapshot.html"
+  }
+]

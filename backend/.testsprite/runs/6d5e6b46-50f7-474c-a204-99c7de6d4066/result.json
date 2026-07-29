@@ -1,0 +1,20 @@
+{
+  "testId": "48ff57ef-67ed-4ca4-8142-8969697f8ecd",
+  "status": "failed",
+  "startedAt": "2026-07-29T00:23:33.433335+00:00",
+  "finishedAt": "2026-07-29T00:23:34.310Z",
+  "videoUrl": null,
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_cbac9dfd035f2720",
+  "runIdIfAvailable": "6d5e6b46-50f7-474c-a204-99c7de6d4066",
+  "codeVersion": "v2",
+  "targetUrl": null,
+  "targetUrlSource": "project-default",
+  "failedStepIndex": 1,
+  "failureKind": "assertion",
+  "verdict": "failed",
+  "executionStatus": "completed",
+  "summary": "Failed (assertion): Expected 'Validation failed', got '['fullName must be shorter than or equal to 200 characters', 'fullName must be longer than or equal to 2 characters', 'fullName must be a string', 'email must be shorter than or equal to 255 characters', 'email must be an email', 'message must be shorter than or equal to 5000 characters', 'message must be longer than or equal to 10 characters', 'message must be a string']'",
+  "apiOutput": null,
+  "trace": null
+}

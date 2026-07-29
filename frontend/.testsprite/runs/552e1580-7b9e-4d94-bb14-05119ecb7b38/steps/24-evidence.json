@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "snapshot",
+    "stepIndex": 24,
+    "summary": "Step 24 'Click the 'Envoyer le message' button to submit the contact form and verify a success confirmation (e.g., 'Votre message a été envoyé' or 'Merci') appears' passed.",
+    "path": "steps/24-snapshot.html"
+  }
+]

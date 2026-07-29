@@ -1,0 +1,20 @@
+{
+  "testId": "452832aa-9f1c-469c-97dc-17e2d2c9f552",
+  "status": "failed",
+  "startedAt": "2026-07-29T00:34:19.745Z",
+  "finishedAt": "2026-07-29T00:42:20.744Z",
+  "videoUrl": "https://testsprite-videos.s3.us-east-1.amazonaws.com/e45814f8-60e1-700a-b168-74d96a503424/1785285737723689//tmp/79f7ce2e-3225-4108-af13-2cc82a305201/result.webm",
+  "failureAnalysisUrl": null,
+  "snapshotId": "snap_d1aa76b5988d0100",
+  "runIdIfAvailable": "552e1580-7b9e-4d94-bb14-05119ecb7b38",
+  "codeVersion": "v1",
+  "targetUrl": "https://electronics-adapters-seems-guns.trycloudflare.com",
+  "targetUrlSource": "run",
+  "failedStepIndex": 25,
+  "failureKind": "network",
+  "verdict": "failed",
+  "executionStatus": "completed",
+  "summary": "Failed (network): TEST FAILURE\n\nThe contact form submission failed — no success confirmation appeared after submitting.\n\nObservations:\n- An error box was shown with the title 'Erreur lors de l'envoi' and message 'Failed to fetch'.\n- The contact form was filled (Nom complet, Email, Téléphone, Sujet, Message) and the 'Envoyer le message' button was clicked, but the page shows the fetch error and the form remains visible.\n- No success confirmation text such as 'Votre message a été envoyé' or 'Merc…",
+  "apiOutput": null,
+  "trace": null
+}

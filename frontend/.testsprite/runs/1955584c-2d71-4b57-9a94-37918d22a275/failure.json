@@ -1,0 +1,5 @@
+{
+  "rootCauseHypothesis": "TEST FAILURE\n\nThe admin login attempt failed — correct admin access to the dashboard was not achieved.\n\nObservations:\n- The login page remained visible and showed the error message 'Une erreur est survenue'.\n- The page did not redirect to /admin/dashboard and the admin sidebar was not displayed.",
+  "recommendedFixTarget": null,
+  "evidence": []
+}
