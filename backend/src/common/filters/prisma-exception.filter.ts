@@ -3,6 +3,7 @@ import {
   Catch,
   ArgumentsHost,
   HttpStatus,
+  Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { Request, Response } from 'express';
@@ -22,6 +23,8 @@ interface PrismaErrorResponse {
  */
 @Catch(Prisma.PrismaClientKnownRequestError)
 export class PrismaExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(PrismaExceptionFilter.name);
+
   catch(exception: Prisma.PrismaClientKnownRequestError, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -78,7 +81,7 @@ export class PrismaExceptionFilter implements ExceptionFilter {
           : `Database error: ${exception.code}`;
         
         // Log unknown Prisma errors
-        console.error('Unhandled Prisma error:', {
+        this.logger.error('Unhandled Prisma error', {
           code: exception.code,
           message: exception.message,
           meta: exception.meta,

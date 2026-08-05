@@ -44,6 +44,14 @@ export class JwtAuthGuard implements CanActivate {
         secret: this.configService.get<string>('jwt.secret'),
       });
 
+      // Check if token is blacklisted
+      const isBlacklisted = await this.prisma.tokenBlacklist.count({
+        where: { token },
+      });
+      if (isBlacklisted > 0) {
+        throw new UnauthorizedException('Token has been revoked');
+      }
+
       // Validate user still exists and is active
       const user = await this.prisma.adminUser.findUnique({
         where: { id: payload.sub },

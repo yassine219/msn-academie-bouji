@@ -105,6 +105,17 @@
   /* Fonts */
   --font-sans:    var(--font-inter);
   --font-display: var(--font-display);
+
+  /* Admin UI Backwards Compatibility — mapping Tailwind's numeric scale back to our centralized brand tokens.
+     No raw hex values here; everything must reference a token defined in :root. */
+  --color-primary-50: var(--soft-stone); /* Used for table row hovers and unread highlights */
+  --color-primary-100: var(--card-border); /* Used for slightly darker borders/hovers */
+  
+  /* Note: primary-500 and primary-700 deliberately map to the same hex (#003c33) today,
+     but serve conceptually different semantic purposes (focus ring vs hover state). */
+  --color-primary-500: var(--focus-ring); 
+  --color-primary-600: var(--primary); /* The main charcoal button background */
+  --color-primary-700: var(--deep-green); /* Hover state for primary buttons */
 }
 
 /* ── Base layer ── */

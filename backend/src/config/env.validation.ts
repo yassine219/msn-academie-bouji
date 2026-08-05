@@ -55,7 +55,7 @@ export const envValidationSchema = Joi.object({
   API_PREFIX: Joi.string().default('api'),
 
   // CORS origins (comma-separated)
-  CORS_ORIGINS: Joi.string().default('http://localhost:3000'),
+  CORS_ORIGINS: Joi.string().allow('').default('http://localhost:3000'),
 
   // JWT expiration
   JWT_EXPIRATION: Joi.string().default('8h'),

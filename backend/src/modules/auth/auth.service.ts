@@ -2,9 +2,11 @@ import {
   Injectable,
   UnauthorizedException,
   BadRequestException,
+  Logger,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
+import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../prisma/prisma.service';
 import { comparePassword, hashPassword } from '../../shared/utils/hash.util';
 import { LoginDto, ChangePasswordDto, AuthUserResponseDto, LoginResponseDto } from './dto';
@@ -13,6 +15,8 @@ import { MESSAGES } from '../../common/constants/messages.constant';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
@@ -177,5 +181,58 @@ export class AuthService {
     const accessToken = await this.jwtService.signAsync(payload);
 
     return { accessToken, expiresIn };
+  }
+
+  /**
+   * Blacklist a JWT token (logout)
+   */
+  async blacklistToken(token: string): Promise<void> {
+    try {
+      const decoded = this.jwtService.decode(token) as any;
+      if (!decoded || !decoded.exp) return;
+
+      const expiresAt = new Date(decoded.exp * 1000);
+      
+      // Check if already blacklisted to avoid unique constraint errors
+      const exists = await this.prisma.tokenBlacklist.findUnique({
+        where: { token }
+      });
+      
+      if (!exists) {
+        await this.prisma.tokenBlacklist.create({
+          data: {
+            token,
+            expiresAt,
+          },
+        });
+      }
+    } catch (e) {
+      // Ignore invalid tokens on logout
+    }
+  }
+
+  /**
+   * Check if a token is blacklisted
+   */
+  async isTokenBlacklisted(token: string): Promise<boolean> {
+    const count = await this.prisma.tokenBlacklist.count({
+      where: { token },
+    });
+    return count > 0;
+  }
+
+  /**
+   * Cleanup expired tokens from the blacklist daily
+   */
+  @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
+  async cleanupBlacklist(): Promise<void> {
+    const { count } = await this.prisma.tokenBlacklist.deleteMany({
+      where: {
+        expiresAt: {
+          lt: new Date(),
+        },
+      },
+    });
+    this.logger.log(`Cleaned up ${count} expired tokens from blacklist.`);
   }
 }

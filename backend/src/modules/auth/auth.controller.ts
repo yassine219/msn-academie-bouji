@@ -5,7 +5,9 @@ import {
   Body,
   HttpCode,
   HttpStatus,
+  Headers,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
 import { LoginDto, ChangePasswordDto, LoginResponseDto, AuthUserResponseDto } from './dto';
 import { Public } from '../../common/decorators/public.decorator';
@@ -21,6 +23,7 @@ export class AuthController {
    * Authenticate admin user and return JWT token
    */
   @Public()
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto): Promise<LoginResponseDto> {
@@ -63,13 +66,15 @@ export class AuthController {
 
   /**
    * POST /api/auth/logout
-   * Logout (client-side token removal, server acknowledges)
+   * Logout (blacklist JWT token, server acknowledges)
    */
   @Post('logout')
   @HttpCode(HttpStatus.OK)
-  async logout(): Promise<{ message: string }> {
-    // JWT is stateless, logout is handled client-side
-    // This endpoint exists for API completeness
+  async logout(@Headers('authorization') authHeader: string): Promise<{ message: string }> {
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.split(' ')[1];
+      await this.authService.blacklistToken(token);
+    }
     return { message: 'Logout successful' };
   }
 }

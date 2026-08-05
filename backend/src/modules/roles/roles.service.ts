@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
+import { Injectable, NotFoundException, OnModuleInit, Logger } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RoleResponseDto } from './dto';
 import { RoleName } from '../../common/constants/roles.constant';
@@ -6,6 +6,8 @@ import { MESSAGES } from '../../common/constants/messages.constant';
 
 @Injectable()
 export class RolesService implements OnModuleInit {
+  private readonly logger = new Logger(RolesService.name);
+
   constructor(private readonly prisma: PrismaService) {}
 
   /**
@@ -42,7 +44,7 @@ export class RolesService implements OnModuleInit {
       });
     }
 
-    console.log('✅ Default roles seeded successfully');
+    this.logger.log('✅ Default roles seeded successfully');
   }
 
   /**

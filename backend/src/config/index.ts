@@ -12,7 +12,7 @@ export const databaseConfig = registerAs('database', () => ({
 }));
 
 export const jwtConfig = registerAs('jwt', () => ({
-  secret: process.env.JWT_SECRET || 'default-secret-change-in-production',
+  secret: process.env.JWT_SECRET,
   expiration: process.env.JWT_EXPIRATION || '8h',
 }));
 

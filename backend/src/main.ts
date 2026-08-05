@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { Logger } from 'nestjs-pino';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -8,7 +9,8 @@ import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
+  app.useLogger(app.get(Logger));
   const configService = app.get(ConfigService);
 
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
@@ -108,10 +110,11 @@ async function bootstrap() {
   const port = configService.get<number>('PORT', 3001);
   await app.listen(port);
 
-  console.log(`🚀 MSN Académie Bouji Backend running on: http://localhost:${port}/${apiPrefix}`);
-  console.log(`📊 Environment: ${configService.get<string>('NODE_ENV', 'development')}`);
-  console.log(`🔒 Security headers: helmet enabled (HSTS: ${isProduction ? 'ON' : 'OFF - dev mode'})`);
-  console.log(`🌐 CORS: Allowed origins: ${allowedOrigins.join(', ')}`);
+  const logger = app.get(Logger);
+  logger.log(`🚀 MSN Académie Bouji Backend running on: http://localhost:${port}/${apiPrefix}`);
+  logger.log(`📊 Environment: ${configService.get<string>('NODE_ENV', 'development')}`);
+  logger.log(`🔒 Security headers: helmet enabled (HSTS: ${isProduction ? 'ON' : 'OFF - dev mode'})`);
+  logger.log(`🌐 CORS: Allowed origins: ${allowedOrigins.join(', ')}`);
 }
 
 bootstrap();
