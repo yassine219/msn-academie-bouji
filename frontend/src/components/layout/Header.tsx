@@ -12,7 +12,9 @@ const navLinks = [
   { href: '/formations', label: 'Formations' },
   { href: '/categories', label: 'Catégories' },
   { href: '/a-propos',   label: 'À Propos' },
-  { href: '/contact',    label: 'Contact' },
+  // /contact is intentionally omitted — the "Nous contacter" CTA button is the
+  // sole entry point to the contact page from the header (desktop + mobile).
+  // Having both here would duplicate the link in the same UI cluster.
 ];
 
 export function Header() {

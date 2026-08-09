@@ -112,21 +112,19 @@ export default async function AboutPage() {
                 />
               </div>
             ) : (
-              /* Logo fallback — branded card, no banned graduation cap icon */
-              <div className="aspect-square max-w-md mx-auto bg-deep-green rounded-2xl flex flex-col items-center justify-center p-10 select-none">
-                <div
-                  className="font-display font-semibold text-white text-center leading-tight mb-3"
-                  style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)' }}
-                  aria-hidden="true"
-                >
-                  MSN Académie
-                  <br />
-                  <span className="text-coral">Bouji</span>
-                  <span className="text-coral">.</span>
-                </div>
-                <p className="text-white/50 text-sm text-center">
-                  Centre de Formation Professionnelle
-                </p>
+              /* Static brand logo fallback — /logo.png is always available.
+                 Card bg matches the logo's own white background so they read as
+                 one cohesive element, not two stacked rectangles. No aspect-square:
+                 card height follows the logo's natural proportions. */
+              <div className="max-w-md mx-auto bg-white rounded-2xl border border-card-border shadow-md p-6 select-none">
+                <Image
+                  src="/logo.png"
+                  alt="MSN Académie Bouji — logo officiel"
+                  width={480}
+                  height={360}
+                  className="w-full h-auto object-contain"
+                  priority
+                />
               </div>
             )}
           </div>

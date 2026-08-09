@@ -1,7 +1,8 @@
 'use client';
 
-import { Search, X, ChevronDown } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import type { CategoryPublicResponseDto } from '@/lib/types';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 
 interface FormationsFilterBarProps {
   categories: Pick<CategoryPublicResponseDto, 'id' | 'name' | 'slug'>[];
@@ -81,48 +82,28 @@ export function FormationsFilterBar({
             Desktop (sm+): inline flex next to search */}
         <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-3">
 
-          {/* Category dropdown */}
-          <div className="relative">
-            <select
-              id="formation-category"
-              value={selectedCategory}
-              onChange={(e) => onCategoryChange(e.target.value)}
-              aria-label="Filtrer par catégorie"
-              className="w-full sm:w-52 h-11 pl-4 pr-9 rounded-xl border border-card-border bg-canvas text-sm text-primary appearance-none cursor-pointer transition-colors duration-150 focus:outline-none focus:border-deep-green focus:ring-2 focus:ring-deep-green/15"
-            >
-              <option value="">Toutes les catégories</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.slug}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
+          {/* Category dropdown — custom, brand-consistent */}
+          <CustomSelect
+            id="formation-category"
+            value={selectedCategory}
+            onChange={onCategoryChange}
+            aria-label="Filtrer par catégorie"
+            width="w-full sm:w-52"
+            options={[
+              { value: '', label: 'Toutes les catégories' },
+              ...categories.map((cat) => ({ value: cat.slug, label: cat.name })),
+            ]}
+          />
 
-          {/* Sort dropdown */}
-          <div className="relative">
-            <select
-              id="formation-sort"
-              value={sortValue}
-              onChange={(e) => onSortChange(e.target.value)}
-              aria-label="Trier les formations"
-              className="w-full sm:w-44 h-11 pl-4 pr-9 rounded-xl border border-card-border bg-canvas text-sm text-primary appearance-none cursor-pointer transition-colors duration-150 focus:outline-none focus:border-deep-green focus:ring-2 focus:ring-deep-green/15"
-            >
-              {SORT_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
+          {/* Sort dropdown — custom, brand-consistent */}
+          <CustomSelect
+            id="formation-sort"
+            value={sortValue}
+            onChange={onSortChange}
+            aria-label="Trier les formations"
+            width="w-full sm:w-44"
+            options={SORT_OPTIONS}
+          />
         </div>
       </div>
 
