@@ -5,6 +5,9 @@ import { CategoryGrid } from '@/components/categories';
 import { getFormations, getCategories, getCenterInfo } from '@/lib/api';
 import { ArrowRight } from 'lucide-react';
 
+// Force dynamic rendering — prevents stale data baked in at build time
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   const [formationsResult, categoriesResult, centerInfoResult] = await Promise.allSettled([
     getFormations(),

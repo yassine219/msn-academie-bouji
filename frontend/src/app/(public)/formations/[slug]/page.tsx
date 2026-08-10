@@ -7,6 +7,9 @@ import { getFormationBySlug } from '@/lib/api';
 import { formatPrice, isValidImageUrl, resolveImageUrl } from '@/lib/utils/format';
 import { FormationPublicResponseDto } from '@/lib/types';
 
+// Force dynamic rendering — prevents stale data baked in at build time
+export const dynamic = 'force-dynamic';
+
 interface FormationDetailPageProps {
   params: Promise<{ slug: string }>;
 }

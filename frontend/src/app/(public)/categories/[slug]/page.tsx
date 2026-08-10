@@ -8,6 +8,9 @@ import { FormationGrid } from '@/components/formations';
 import { getCategoryBySlug, getFormationsByCategory } from '@/lib/api';
 import { isValidImageUrl, resolveImageUrl } from '@/lib/utils/format';
 
+// Force dynamic rendering — prevents stale data baked in at build time
+export const dynamic = 'force-dynamic';
+
 interface CategoryDetailPageProps {
   params: Promise<{ slug: string }>;
 }

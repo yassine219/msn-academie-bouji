@@ -4,6 +4,10 @@ import { FormationsClientPage } from '@/components/formations';
 import { getFormations, getFormationsByCategory } from '@/lib/api/formations';
 import { getCategories } from '@/lib/api';
 
+// Force dynamic rendering — prevents stale data baked in at build time
+// (Render free tier may be asleep during Vercel builds)
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Nos Formations | MSN Académie Bouji',
   description:

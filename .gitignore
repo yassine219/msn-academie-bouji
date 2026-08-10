@@ -9,3 +9,6 @@ build/
 out/
 coverage/
 *.log
+
+.vercel
+.env*
