@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { CreateFormationDto, UpdateFormationDto, FormationResponseDto, FormationStatus } from '@/lib/types/admin';
+import type { CategoryResponseDto } from '@/lib/types/admin/category';
 import { ApiError } from '@/lib/api/admin';
 import ImageUpload from './ImageUpload';
 
 interface FormationFormBaseProps {
   formation?: FormationResponseDto;
+  categories: CategoryResponseDto[];
   isEdit?: boolean;
 }
 
@@ -24,7 +26,7 @@ interface FormationFormEditProps extends FormationFormBaseProps {
 
 type FormationFormProps = FormationFormCreateProps | FormationFormEditProps;
 
-export default function FormationForm({ formation, onSubmit, isEdit = false }: FormationFormProps) {
+export default function FormationForm({ formation, categories, onSubmit, isEdit = false }: FormationFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -42,6 +44,7 @@ export default function FormationForm({ formation, onSubmit, isEdit = false }: F
     currency: formation?.currency || 'TND',
     status: formation?.status || 'DRAFT' as FormationStatus,
     order: formation?.order?.toString() || '0',
+    categoryId: formation?.categories?.[0]?.id || '',
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -68,6 +71,7 @@ export default function FormationForm({ formation, onSubmit, isEdit = false }: F
         currency: formData.currency || undefined,
         status: formData.status,
         order: formData.order ? parseInt(formData.order, 10) : undefined,
+        categoryId: formData.categoryId ? formData.categoryId : null,
       };
 
       if (isEdit) {
@@ -111,6 +115,27 @@ export default function FormationForm({ formation, onSubmit, isEdit = false }: F
             required
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
           />
+        </div>
+
+        <div>
+          <label htmlFor="categoryId" className="block text-sm font-medium text-gray-700 mb-1">
+            Catégorie <span className="text-red-500">*</span>
+          </label>
+          <select
+            id="categoryId"
+            name="categoryId"
+            value={formData.categoryId}
+            onChange={handleChange}
+            required
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
+          >
+            <option value="">Sélectionnez une catégorie</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>

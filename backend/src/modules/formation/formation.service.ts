@@ -53,6 +53,18 @@ export class FormationService {
         status,
         publishedAt: status === FormationStatus.PUBLISHED ? new Date() : null,
         order: dto.order ?? 0,
+        formationCategories: dto.categoryId
+          ? {
+              create: {
+                categoryId: dto.categoryId,
+              },
+            }
+          : undefined,
+      },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
       },
     });
 
@@ -80,6 +92,11 @@ export class FormationService {
     const formations = await this.prisma.formation.findMany({
       where,
       orderBy: { order: 'asc' },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationResponseDto.fromEntities(formations);
@@ -103,6 +120,11 @@ export class FormationService {
     const formations = await this.prisma.formation.findMany({
       where,
       orderBy: { order: 'asc' },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationListItemDto.fromEntities(formations);
@@ -117,6 +139,11 @@ export class FormationService {
         status: FormationStatus.PUBLISHED,
       },
       orderBy: { order: 'asc' },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationListItemDto.fromEntities(formations);
@@ -147,7 +174,13 @@ export class FormationService {
         },
       },
       include: {
-        formation: true,
+        formation: {
+          include: {
+            formationCategories: {
+              include: { category: true },
+            },
+          },
+        },
       },
       orderBy: {
         formation: { order: 'asc' },
@@ -164,6 +197,11 @@ export class FormationService {
   async findOne(id: string): Promise<FormationResponseDto> {
     const formation = await this.prisma.formation.findUnique({
       where: { id },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     if (!formation) {
@@ -179,6 +217,11 @@ export class FormationService {
   async findBySlug(slug: string): Promise<FormationResponseDto> {
     const formation = await this.prisma.formation.findUnique({
       where: { slug },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     if (!formation) {
@@ -194,6 +237,11 @@ export class FormationService {
   async findBySlugPublic(slug: string): Promise<FormationPublicResponseDto> {
     const formation = await this.prisma.formation.findFirst({
       where: { slug, status: FormationStatus.PUBLISHED },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     if (!formation) {
@@ -251,9 +299,25 @@ export class FormationService {
       }
     }
 
+    if (dto.categoryId !== undefined) {
+      updateData.formationCategories = {
+        deleteMany: {},
+      };
+      if (dto.categoryId) {
+        updateData.formationCategories.create = {
+          categoryId: dto.categoryId,
+        };
+      }
+    }
+
     const formation = await this.prisma.formation.update({
       where: { id },
       data: updateData,
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationResponseDto.fromEntity(formation);
@@ -335,6 +399,11 @@ export class FormationService {
     const formation = await this.prisma.formation.update({
       where: { id },
       data: updateData,
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationResponseDto.fromEntity(formation);
@@ -355,6 +424,11 @@ export class FormationService {
     const formation = await this.prisma.formation.update({
       where: { id },
       data: { status: FormationStatus.ARCHIVED },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationResponseDto.fromEntity(formation);
@@ -375,6 +449,11 @@ export class FormationService {
     const formation = await this.prisma.formation.update({
       where: { id },
       data: { status: FormationStatus.DRAFT },
+      include: {
+        formationCategories: {
+          include: { category: true },
+        },
+      },
     });
 
     return FormationResponseDto.fromEntity(formation);

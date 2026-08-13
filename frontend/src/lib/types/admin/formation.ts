@@ -25,6 +25,7 @@ export interface CreateFormationDto {
   currency?: string;
   status?: FormationStatus;
   order?: number;
+  categoryId?: string;
 }
 
 /**
@@ -45,6 +46,7 @@ export interface UpdateFormationDto {
   currency?: string | null;
   status?: FormationStatus | null;
   order?: number | null;
+  categoryId?: string | null;
 }
 
 /**
@@ -68,6 +70,7 @@ export interface FormationResponseDto {
   order: number;
   createdAt: string;
   updatedAt: string;
+  categories: { id: string; name: string; slug: string }[];
 }
 
 /**

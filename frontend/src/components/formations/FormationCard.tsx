@@ -88,6 +88,11 @@ export function FormationCard({
 
         {/* ── Content ── */}
         <div className="flex flex-col flex-1 p-5">
+          {formation.categoryName && (
+            <span className="text-xs font-semibold text-deep-green/80 tracking-wider uppercase mb-1.5 block">
+              {formation.categoryName}
+            </span>
+          )}
           <h3 className="text-base font-semibold text-primary group-hover:text-deep-green transition-colors duration-200 line-clamp-2 leading-snug">
             {formation.title}
           </h3>

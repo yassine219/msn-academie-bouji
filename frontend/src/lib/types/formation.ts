@@ -16,6 +16,9 @@ export interface FormationListItemDto {
   duration: string | null;
   price: number;
   currency: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  categorySlug: string | null;
 }
 
 /**
@@ -34,4 +37,7 @@ export interface FormationPublicResponseDto {
   targetAudience: string | null;
   price: number;
   currency: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  categorySlug: string | null;
 }

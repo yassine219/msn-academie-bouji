@@ -84,6 +84,11 @@ export default async function FormationDetailPage({ params }: FormationDetailPag
         {/* Title overlay */}
         <Container className="absolute inset-x-0 bottom-0 pb-8">
           <div className="max-w-4xl">
+            {formation.categoryName && (
+              <span className="inline-block mb-3 px-3 py-1 bg-primary text-white text-xs font-semibold uppercase tracking-wider rounded-full">
+                {formation.categoryName}
+              </span>
+            )}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-normal text-white tracking-[-0.48px] font-display">
               {formation.title}
             </h1>

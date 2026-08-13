@@ -738,6 +738,22 @@ La publicité en ligne permet de toucher votre audience cible avec précision. C
     order: 16,
     categoryIds: ['10000000-0000-0000-0000-000000000006'],
   },
+  {
+    id: '356ab965-241c-4ab8-ba7f-9a6d48ef4120',
+    title: 'DevOps',
+    slug: 'devops',
+    shortDescription: "Une formation DevOps vise à combler le fossé entre les équipes de développement (Dev) et d'exploitation (Ops) pour accélérer la livraison de logiciels de haute qualité",
+    description: "Objectif : Acquérir les compétences pour automatiser les déploiements, gérer l'infrastructure de manière agile et améliorer la collaboration (culture CALMS).\n\nPublic Cible : Développeurs, administrateurs système, ingénieurs IT, chefs de projet, désirant obtenir un profil full-stack.\n\nPrérequis : Une expérience préalable dans un service informatique (développement, intégration, exploitation) est généralement nécessaire",
+    duration: "4 mois (320 heures)",
+    prerequisites: "1. Fondamentaux du Système (Indispensable)\nLinux : C'est le cœur du DevOps. Vous devez être à l'aise avec la ligne de commande (Bash), la gestion des permissions, des processus et des fichiers.\nRéseau : Comprendre le modèle OSI, le protocole TCP/IP, le DNS, le SSH et le fonctionnement des équilibreurs de charge (Load Balancers).\n\n2. Développement et Scripting\nScripting : Savoir automatiser des tâches simples avec Bash ou Python.\nGit : Maîtriser les bases du versionnage de code (commit, push, pull, branch) est obligatoire, car tout en DevOps est traité comme du code.\n\n3. Culture Informatique\nCycle de vie du logiciel (SDLC) : Comprendre comment on passe de l'idée d'une fonctionnalité à sa mise en production.\nVirtualisation : Avoir une idée de ce qu'est une machine virtuelle (VM) par rapport à un serveur physique.",
+    objectives: "Briser les silos : Apprendre à faire travailler ensemble les développeurs et les opérationnels avec une responsabilité partagée.\nRéduire le \"Time-to-Market\" : Être capable de passer d'une idée de fonctionnalité à une mise en production en quelques heures plutôt qu'en quelques mois.\nAméliorer la fiabilité : Garantir que chaque mise à jour ne casse pas le système grâce à des tests automatisés.",
+    targetAudience: "Développeurs ",
+    price: 100,
+    currency: "TND",
+    status: FormationStatus.PUBLISHED,
+    order: 17,
+    categoryIds: ['10000000-0000-0000-0000-000000000001'],
+  }
 ];
 
 export async function seedFormations(): Promise<void> {

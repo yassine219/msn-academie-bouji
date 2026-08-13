@@ -8,7 +8,9 @@ import {
   Min,
   Matches,
   IsNumber,
+  IsUUID,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { FormationStatus } from '@prisma/client';
 import { IsImagePath } from '../../../common/validators/is-image-path.validator';
 
@@ -80,4 +82,9 @@ export class UpdateFormationDto {
   @IsOptional()
   @Min(0)
   order?: number;
+
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsString()
+  @IsOptional()
+  categoryId?: string | null;
 }

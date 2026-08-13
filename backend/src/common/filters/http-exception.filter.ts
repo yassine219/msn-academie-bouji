@@ -116,7 +116,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       }
     } else if (statusCode >= 400) {
       this.logger.warn(
-        `[${requestId}] ${request.method} ${request.url} - ${statusCode} ${error}: ${message}`,
+        `[${requestId}] ${request.method} ${request.url} - ${statusCode} ${error}: ${message}\nBody: ${JSON.stringify(request.body)}`,
       );
     }
 

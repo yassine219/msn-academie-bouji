@@ -3,22 +3,28 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import FormationForm from '@/components/admin/FormationForm';
-import { getFormationById, updateFormation } from '@/lib/api/admin';
+import { getFormationById, updateFormation, getCategories } from '@/lib/api/admin';
 import type { UpdateFormationDto, FormationResponseDto } from '@/lib/types/admin';
+import type { CategoryResponseDto } from '@/lib/types/admin/category';
 import { ApiError } from '@/lib/api/admin';
 
 export default function EditFormationPage() {
   const params = useParams();
   const id = params.id as string;
   const [formation, setFormation] = useState<FormationResponseDto | null>(null);
+  const [categories, setCategories] = useState<CategoryResponseDto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const fetchFormation = async () => {
+    const fetchData = async () => {
       try {
-        const data = await getFormationById(id);
-        setFormation(data);
+        const [formationData, categoriesData] = await Promise.all([
+          getFormationById(id),
+          getCategories(),
+        ]);
+        setFormation(formationData);
+        setCategories(categoriesData);
       } catch (err) {
         if (err instanceof ApiError) {
           setError(err.message);
@@ -31,7 +37,7 @@ export default function EditFormationPage() {
     };
 
     if (id) {
-      fetchFormation();
+      fetchData();
     }
   }, [id]);
 
@@ -69,7 +75,7 @@ export default function EditFormationPage() {
         <h1 className="text-2xl font-bold text-gray-900">Modifier la formation</h1>
         <p className="text-gray-600">{formation.title}</p>
       </div>
-      <FormationForm formation={formation} onSubmit={handleSubmit} isEdit />
+      <FormationForm formation={formation} categories={categories} onSubmit={handleSubmit} isEdit />
     </div>
   );
 }

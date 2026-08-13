@@ -1,5 +1,15 @@
 import { Formation, FormationStatus } from '@prisma/client';
 
+export type FormationWithCategories = Formation & {
+  formationCategories?: {
+    category: {
+      id: string;
+      name: string;
+      slug: string;
+    };
+  }[];
+};
+
 export class FormationResponseDto {
   id: string;
   title: string;
@@ -18,8 +28,9 @@ export class FormationResponseDto {
   order: number;
   createdAt: Date;
   updatedAt: Date;
+  categories: { id: string; name: string; slug: string }[];
 
-  constructor(formation: Formation) {
+  constructor(formation: FormationWithCategories) {
     this.id = formation.id;
     this.title = formation.title;
     this.slug = formation.slug;
@@ -37,13 +48,19 @@ export class FormationResponseDto {
     this.order = formation.order;
     this.createdAt = formation.createdAt;
     this.updatedAt = formation.updatedAt;
+    
+    this.categories = formation.formationCategories?.map(fc => ({
+      id: fc.category.id,
+      name: fc.category.name,
+      slug: fc.category.slug,
+    })) || [];
   }
 
-  static fromEntity(formation: Formation): FormationResponseDto {
+  static fromEntity(formation: FormationWithCategories): FormationResponseDto {
     return new FormationResponseDto(formation);
   }
 
-  static fromEntities(formations: Formation[]): FormationResponseDto[] {
+  static fromEntities(formations: FormationWithCategories[]): FormationResponseDto[] {
     return formations.map((f) => FormationResponseDto.fromEntity(f));
   }
 }
@@ -64,8 +81,11 @@ export class FormationPublicResponseDto {
   targetAudience: string | null;
   price: number;
   currency: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  categorySlug: string | null;
 
-  constructor(formation: Formation) {
+  constructor(formation: FormationWithCategories) {
     this.id = formation.id;
     this.title = formation.title;
     this.slug = formation.slug;
@@ -78,13 +98,18 @@ export class FormationPublicResponseDto {
     this.targetAudience = formation.targetAudience;
     this.price = Number(formation.price);
     this.currency = formation.currency;
+    
+    const firstCategory = formation.formationCategories?.[0]?.category;
+    this.categoryId = firstCategory?.id || null;
+    this.categoryName = firstCategory?.name || null;
+    this.categorySlug = firstCategory?.slug || null;
   }
 
-  static fromEntity(formation: Formation): FormationPublicResponseDto {
+  static fromEntity(formation: FormationWithCategories): FormationPublicResponseDto {
     return new FormationPublicResponseDto(formation);
   }
 
-  static fromEntities(formations: Formation[]): FormationPublicResponseDto[] {
+  static fromEntities(formations: FormationWithCategories[]): FormationPublicResponseDto[] {
     return formations.map((f) => FormationPublicResponseDto.fromEntity(f));
   }
 }
@@ -101,8 +126,11 @@ export class FormationListItemDto {
   duration: string | null;
   price: number;
   currency: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  categorySlug: string | null;
 
-  constructor(formation: Formation) {
+  constructor(formation: FormationWithCategories) {
     this.id = formation.id;
     this.title = formation.title;
     this.slug = formation.slug;
@@ -111,13 +139,18 @@ export class FormationListItemDto {
     this.duration = formation.duration;
     this.price = Number(formation.price);
     this.currency = formation.currency;
+    
+    const firstCategory = formation.formationCategories?.[0]?.category;
+    this.categoryId = firstCategory?.id || null;
+    this.categoryName = firstCategory?.name || null;
+    this.categorySlug = firstCategory?.slug || null;
   }
 
-  static fromEntity(formation: Formation): FormationListItemDto {
+  static fromEntity(formation: FormationWithCategories): FormationListItemDto {
     return new FormationListItemDto(formation);
   }
 
-  static fromEntities(formations: Formation[]): FormationListItemDto[] {
+  static fromEntities(formations: FormationWithCategories[]): FormationListItemDto[] {
     return formations.map((f) => FormationListItemDto.fromEntity(f));
   }
 }
