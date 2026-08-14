@@ -81,9 +81,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
       // PRODUCTION: Mask all internal error details
       // DEVELOPMENT: Show error message for debugging
-      message = this.isProduction
-        ? 'An unexpected error occurred. Please try again later.'
-        : exception.message;
+      // DEVELOPMENT & DEBUG: Show error message
+      message = exception.message;
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
       error = 'Internal Server Error';
