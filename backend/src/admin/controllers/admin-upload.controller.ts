@@ -60,8 +60,11 @@ export class AdminUploadController {
           }
           return {
             folder: `msn/${entity}`,
-            allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
-            transformation: [{ quality: 'auto', fetch_format: 'auto' }],
+            // Note: Do NOT set allowed_formats here — Cloudinary cannot detect
+            // format from the temp file multer passes (no extension). Format
+            // validation is already handled by the fileFilter above.
+            // fetch_format is also invalid for upload transformations.
+            transformation: [{ quality: 'auto' }],
           };
         },
       }),
