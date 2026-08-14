@@ -10,9 +10,8 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Throttle } from '@nestjs/throttler';
-import { diskStorage } from 'multer';
-import { randomUUID } from 'crypto';
-import { extname } from 'path';
+import { CloudinaryStorage } from 'multer-storage-cloudinary';
+import { v2 as cloudinary } from 'cloudinary';
 import { UploadService, UploadEntity } from '../../modules/upload/upload.service';
 import { AdminAuthGuard, AdminRolesGuard } from '../guards';
 import { AdminAuditInterceptor } from '../interceptors';
@@ -22,6 +21,8 @@ import { AdminAuditInterceptor } from '../interceptors';
  *
  * Handles file uploads for admin entities (formations, categories, galerie).
  * Route: POST /api/admin/upload/:entity
+ *
+ * Storage: Cloudinary (cloud storage — persistent across deploys)
  *
  * Security:
  * - Requires ADMIN or SUPER_ADMIN role
@@ -43,32 +44,25 @@ export class AdminUploadController {
    * Upload an image file for the given entity type.
    * @param entity - 'formations' | 'categories' | 'galerie'
    * @param file - The uploaded file (multipart/form-data, field name: "file")
-   * @returns { path: string } - The relative path to the uploaded file
+   * @returns { path: string } - The full Cloudinary URL of the uploaded image
    */
   @Post(':entity')
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: diskStorage({
-        destination: (req, _file, cb) => {
-          // We'll validate and set destination dynamically
+      storage: new CloudinaryStorage({
+        cloudinary,
+        params: (req) => {
           const entity = req.params.entity as string;
           const validEntities = ['formations', 'categories', 'galerie'];
           if (!validEntities.includes(entity)) {
-            return cb(new Error(`Invalid entity: ${entity}`), '');
+            throw new Error(`Invalid entity: ${entity}`);
           }
-          const { join } = require('path');
-          cb(null, join(process.cwd(), 'uploads', entity));
-        },
-        filename: (_req, file, cb) => {
-          const ext = extname(file.originalname).toLowerCase() || '.jpg';
-          const entity = (_req.params.entity as string) || 'file';
-          // Singularize: formations -> formation, categories -> categorie, galerie -> galerie
-          const prefix = entity.endsWith('s')
-            ? entity.slice(0, -1)
-            : entity;
-          const filename = `${prefix}-${randomUUID()}${ext}`;
-          cb(null, filename);
+          return {
+            folder: `msn/${entity}`,
+            allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+            transformation: [{ quality: 'auto', fetch_format: 'auto' }],
+          };
         },
       }),
       limits: {
@@ -97,16 +91,14 @@ export class AdminUploadController {
     @Param('entity') entity: string,
     @UploadedFile() file: Express.Multer.File,
   ): Promise<{ path: string }> {
-    // Validate entity
-    const validEntity: UploadEntity = this.uploadService.validateEntity(entity);
+    // Validate entity type
+    this.uploadService.validateEntity(entity as UploadEntity);
 
     // Validate file was received
     this.uploadService.validateFile(file);
 
-    // File already saved by multer diskStorage
-    // Return the relative path
-    const relativePath = `/uploads/${validEntity}/${file.filename}`;
-
-    return { path: relativePath };
+    // multer-storage-cloudinary sets file.path to the secure Cloudinary URL
+    return { path: file.path };
   }
 }
+

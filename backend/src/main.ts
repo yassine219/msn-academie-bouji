@@ -15,6 +15,22 @@ async function bootstrap() {
 
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
 
+  // Fail-fast safety check for Cloudinary credentials in production
+  if (isProduction) {
+    const requiredEnvVars = [
+      'CLOUDINARY_CLOUD_NAME',
+      'CLOUDINARY_API_KEY',
+      'CLOUDINARY_API_SECRET',
+    ];
+    for (const envVar of requiredEnvVars) {
+      if (!configService.get<string>(envVar)) {
+        throw new Error(
+          `CRITICAL: ${envVar} is missing. Cloudinary configuration requires this in production.`,
+        );
+      }
+    }
+  }
+
   // HTTP Security Headers (helmet)
   app.use(
     helmet({
