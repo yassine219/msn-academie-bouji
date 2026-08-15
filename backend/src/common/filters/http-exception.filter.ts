@@ -86,7 +86,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
       error = 'Internal Server Error';
-      message = 'An unexpected error occurred. Please try again later.';
+      // DEBUG: stringify the unknown exception so we can read it
+      message = typeof exception === 'object' ? JSON.stringify(exception) : String(exception);
     }
 
     // Log full error internally (always, regardless of environment)
