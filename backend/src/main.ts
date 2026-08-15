@@ -85,12 +85,9 @@ async function bootstrap() {
 
   app.enableCors({
     origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
-      // Allow requests with no origin (server-to-server, Postman, etc.) in dev only
+      // Allow requests with no origin (server-to-server, Postman, mobile apps, SSR)
       if (!origin) {
-        if (!isProduction) {
-          return callback(null, true);
-        }
-        return callback(new Error('CORS: No origin header provided'), false);
+        return callback(null, true);
       }
 
       // Check if origin is in allowed list
