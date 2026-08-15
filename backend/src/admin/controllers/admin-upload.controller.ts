@@ -57,6 +57,7 @@ export class AdminUploadController {
           const validEntities = ['formations', 'categories', 'galerie'];
           if (!validEntities.includes(entity)) {
             throw new Error(`Invalid entity: ${entity}`);
+          }
           return {
             folder: `msn/${entity}`,
             transformation: [{ quality: 'auto' }],
