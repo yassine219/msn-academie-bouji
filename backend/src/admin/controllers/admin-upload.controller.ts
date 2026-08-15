@@ -57,17 +57,8 @@ export class AdminUploadController {
           const validEntities = ['formations', 'categories', 'galerie'];
           if (!validEntities.includes(entity)) {
             throw new Error(`Invalid entity: ${entity}`);
-          }
-          if (!process.env.CLOUDINARY_API_KEY) {
-            throw new Error(`CRITICAL: CLOUDINARY_API_KEY is completely missing in process.env at upload time! Check Render dashboard for typos in the variable name (e.g. trailing spaces).`);
-          }
-
           return {
             folder: `msn/${entity}`,
-            // Pass credentials directly to guarantee they are used
-            api_key: process.env.CLOUDINARY_API_KEY,
-            api_secret: process.env.CLOUDINARY_API_SECRET,
-            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
             transformation: [{ quality: 'auto' }],
           };
         },
