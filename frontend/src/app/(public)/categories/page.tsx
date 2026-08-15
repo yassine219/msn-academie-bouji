@@ -7,6 +7,7 @@ import { getCategories } from '@/lib/api';
 export const metadata: Metadata = {
   title: 'Catégories de Formation | MSN Académie Bouji',
   description:
+    'Explorez nos différentes catégories de formation. MSN Académie Bouji propose des formations certifiées dans de nombreux domaines professionnels.',
 };
 
 export const revalidate = 60; // Revalidate cache every 60 seconds

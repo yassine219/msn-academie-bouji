@@ -8,6 +8,7 @@ import { Camera, ImageOff } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Galerie | MSN Académie Bouji',
   description:
+    'Découvrez notre galerie photos. MSN Académie Bouji en images : nos locaux, nos formations, nos événements.',
 };
 
 export const revalidate = 60; // Revalidate cache every 60 seconds
