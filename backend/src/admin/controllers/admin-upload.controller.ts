@@ -58,12 +58,16 @@ export class AdminUploadController {
           if (!validEntities.includes(entity)) {
             throw new Error(`Invalid entity: ${entity}`);
           }
+          if (!process.env.CLOUDINARY_API_KEY) {
+            throw new Error(`CRITICAL: CLOUDINARY_API_KEY is completely missing in process.env at upload time! Check Render dashboard for typos in the variable name (e.g. trailing spaces).`);
+          }
+
           return {
             folder: `msn/${entity}`,
-            // Note: Do NOT set allowed_formats here — Cloudinary cannot detect
-            // format from the temp file multer passes (no extension). Format
-            // validation is already handled by the fileFilter above.
-            // fetch_format is also invalid for upload transformations.
+            // Pass credentials directly to guarantee they are used
+            api_key: process.env.CLOUDINARY_API_KEY,
+            api_secret: process.env.CLOUDINARY_API_SECRET,
+            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
             transformation: [{ quality: 'auto' }],
           };
         },
