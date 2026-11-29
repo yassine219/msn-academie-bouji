@@ -49,8 +49,13 @@ async function main() {
     throw new Error('SUPER_ADMIN role not found');
   }
 
-  const adminEmail = 'admin@msn-academie.tn';
-  const adminPassword = 'Admin@123456'; // Change in production!
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@msn-academie.tn';
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+  if (!adminPassword) {
+    throw new Error('SEED_ADMIN_PASSWORD environment variable is required to seed initial admin user');
+  }
+
   const passwordHash = await bcrypt.hash(adminPassword, 12);
 
   const existingAdmin = await prisma.adminUser.findUnique({
@@ -69,9 +74,6 @@ async function main() {
       },
     });
     console.log('✅ Initial SUPER_ADMIN user created');
-    console.log(`   Email: ${adminEmail}`);
-    console.log(`   Password: ${adminPassword}`);
-    console.log('   ⚠️  Please change this password immediately!');
   } else {
     console.log('ℹ️  SUPER_ADMIN user already exists');
   }

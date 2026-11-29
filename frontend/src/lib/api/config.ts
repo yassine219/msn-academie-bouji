@@ -2,6 +2,8 @@
  * API Configuration
  */
 
+import { handleMockRequest } from './mock-data';
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
 /**
@@ -19,7 +21,7 @@ export class ApiError extends Error {
 }
 
 /**
- * Generic fetch wrapper with error handling
+ * Generic fetch wrapper with error handling and mock fallback when offline
  */
 export async function apiFetch<T>(
   endpoint: string,
@@ -27,13 +29,20 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
 
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    });
+  } catch {
+    const method = options?.method || 'GET';
+    const parsedBody = options?.body && typeof options.body === 'string' ? JSON.parse(options.body) : undefined;
+    return handleMockRequest(endpoint, method, parsedBody) as T;
+  }
 
   if (!response.ok) {
     // Try to extract error details from response body

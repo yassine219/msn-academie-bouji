@@ -3,6 +3,8 @@
  * Authenticated fetch helpers for admin endpoints
  */
 
+import { handleMockRequest } from '../mock-data';
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
 /**
@@ -73,13 +75,18 @@ export async function adminFetch<T>(
   }
 
   const url = buildUrl(endpoint, params);
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+  } catch {
+    return handleMockRequest(endpoint, 'GET') as T;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -105,14 +112,19 @@ export async function adminPost<T, D = unknown>(
     throw new ApiError('No authentication token', 401);
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    return handleMockRequest(endpoint, 'POST', data) as T;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -138,14 +150,19 @@ export async function adminPut<T, D = unknown>(
     throw new ApiError('No authentication token', 401);
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    return handleMockRequest(endpoint, 'PUT', data) as T;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -171,14 +188,19 @@ export async function adminPatch<T, D = unknown>(
     throw new ApiError('No authentication token', 401);
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: data ? JSON.stringify(data) : undefined,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: data ? JSON.stringify(data) : undefined,
+    });
+  } catch {
+    return handleMockRequest(endpoint, 'PATCH', data) as T;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -201,13 +223,19 @@ export async function adminDelete(endpoint: string): Promise<void> {
     throw new ApiError('No authentication token', 401);
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+  } catch {
+    handleMockRequest(endpoint, 'DELETE');
+    return;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -226,13 +254,18 @@ export async function publicPost<T, D = unknown>(
   endpoint: string,
   data: D
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    return handleMockRequest(endpoint, 'POST', data) as T;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));

@@ -1,12 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient({
-  datasources: {
-    db: {
-      url: 'postgresql://postgres:friki-2005@localhost:5432/msn_db'
-    }
-  }
-});
+const prisma = new PrismaClient();
 
 async function findDevOps() {
   const formation = await prisma.formation.findFirst({
